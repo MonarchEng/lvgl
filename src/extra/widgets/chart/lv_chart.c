@@ -977,6 +977,14 @@ static void draw_series_line(lv_obj_t * obj, lv_draw_ctx_t * draw_ctx)
                             y_max = y_cur;
                         }
                     }
+                    else {
+                        /*CO2-Logger fix: restart the min/max range after a LV_CHART_POINT_NONE.
+                         *Otherwise it still holds the y of the skipped point (far off the chart
+                         *for NONE), and the first column after a gap or a leading run of NONE
+                         *points (live plot before it fills) draws a vertical line off the chart.*/
+                        y_min = p2.y;
+                        y_max = p2.y;
+                    }
                 }
                 else {
                     lv_area_t point_area;
